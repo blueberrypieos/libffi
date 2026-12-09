@@ -1,0 +1,43 @@
+Description: Link without the libtool-ldflags script
+ The link runs the libtool-ldflags script on LDFLAGS to mark -f and --
+ options as compiler options for libtool. PIE's LDFLAGS has no such
+ options, so the script only repeats them. The link takes LDFLAGS
+ unchanged, and the build no longer reads the script.
+Author: The Blueberry Pie OS Authors
+Forwarded: not-needed
+Last-Update: 2026-12-08
+---
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -1,3 +1,4 @@
++## Modified 2026-12-08: Link without the libtool-ldflags script (MIT licence).
+ ## Process this with automake to create Makefile.in
+ 
+ AUTOMAKE_OPTIONS = foreign subdir-objects
+@@ -25,7 +26,7 @@
+   generate-darwin-source-and-headers.py                     \
+   libffi.xcodeproj/project.pbxproj                          \
+   src/powerpc/t-aix                                         \
+-  libtool-ldflags libtool-version configure.host README.md  \
++  libtool-version configure.host README.md  \
+   libffi.map.in LICENSE-BUILDTOOLS msvc_build make_sunver.pl \
+   testsuite/check-dlmalloc-static.sh
+ 
+@@ -118,8 +119,6 @@
+ libffi_convenience_la_DEPENDENCIES = $(libffi_la_DEPENDENCIES)
+ nodist_libffi_convenience_la_SOURCES = $(nodist_libffi_la_SOURCES)
+ 
+-LTLDFLAGS = $(shell $(SHELL) $(top_srcdir)/libtool-ldflags $(LDFLAGS))
+-
+ AM_CFLAGS =
+ if FFI_DEBUG
+ # Build debug. Define FFI_DEBUG on the commandline so that, when building with
+@@ -152,7 +151,7 @@
+ 	$(COMPILE) -D$(TARGET) -DGENERATE_LIBFFI_MAP \
+ 	 -E -x assembler-with-cpp -o $@ $(top_srcdir)/libffi.map.in
+ 
+-libffi_la_LDFLAGS = -no-undefined $(libffi_version_info) $(libffi_version_script) $(LTLDFLAGS) $(AM_LTLDFLAGS)
++libffi_la_LDFLAGS = -no-undefined $(libffi_version_info) $(libffi_version_script) $(AM_LTLDFLAGS)
+ libffi_la_DEPENDENCIES = $(libffi_la_LIBADD) $(libffi_version_dep)
+ 
+ AM_CPPFLAGS = -I. -I$(top_srcdir)/include -Iinclude -I$(top_srcdir)/src

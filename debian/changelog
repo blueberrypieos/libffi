@@ -1,0 +1,5 @@
+libffi (3.8.3+ds1-1) blueberry-pie-os; urgency=medium
+
+  * libffi 3.8.3
+
+ -- Maxwell <maxwell@blueberrypieos.com>  Tue, 08 Dec 2026 12:33:38 +0000

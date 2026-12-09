@@ -1,0 +1,8 @@
+foreign-arch src/alpha/[^/]*\.h Makefile.am lists every target's headers in noinst_HEADERS, and make checks that each one exists. No arm64 source includes them.
+foreign-arch src/ia64/[^/]*\.h Makefile.am lists every target's headers in noinst_HEADERS, and make checks that each one exists. No arm64 source includes them.
+foreign-arch src/m68k/[^/]*\.h Makefile.am lists every target's headers in noinst_HEADERS, and make checks that each one exists. No arm64 source includes them.
+foreign-arch src/m88k/[^/]*\.h Makefile.am lists every target's headers in noinst_HEADERS, and make checks that each one exists. No arm64 source includes them.
+foreign-arch src/mips/[^/]*\.h Makefile.am lists every target's headers in noinst_HEADERS, and make checks that each one exists. No arm64 source includes them.
+foreign-arch src/powerpc/[^/]*\.h Makefile.am lists every target's headers in noinst_HEADERS, and make checks that each one exists. No arm64 source includes them.
+foreign-arch src/riscv/[^/]*\.h Makefile.am lists every target's headers in noinst_HEADERS, and make checks that each one exists. No arm64 source includes them.
+foreign-arch src/sparc/[^/]*\.h Makefile.am lists every target's headers in noinst_HEADERS, and make checks that each one exists. No arm64 source includes them.
